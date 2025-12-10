@@ -1,0 +1,213 @@
+@import 'tailwindcss';
+@import '@tabler/core/dist/css/tabler.min.css';
+
+/* Modal Enhancements */
+.modal {
+    transition: opacity 0.15s linear;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-backdrop {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: opacity 0.15s linear;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Fix scrollbar shift issue */
+body.modal-open {
+    padding-right: 0 !important;
+}
+
+.modal-open .navbar-nav {
+    padding-right: 0 !important;
+}
+
+/* Enhanced modal animations */
+.modal.fade {
+    opacity: 0;
+}
+
+.modal.show {
+    opacity: 1;
+}
+
+/* Smooth backdrop transitions */
+.modal-backdrop.fade {
+    opacity: 0;
+    transition: opacity 0.15s linear;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Blur intensity variations */
+.modal-blur-light .modal-backdrop {
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.modal-blur-medium .modal-backdrop {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-blur-strong .modal-backdrop {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Enhanced modal content animations */
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out, opacity 0.15s linear;
+    transform: scale(0.9) translateY(-50px);
+    opacity: 0;
+}
+
+.modal.show .modal-dialog {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* Prevent layout shift during modal transitions */
+.modal-open {
+    overflow: hidden;
+}
+
+/* Smooth transitions for modal content */
+.modal-content {
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+.modal.show .modal-content {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Modal Size Variations */
+.modal-xs {
+    max-width: 300px;
+}
+
+.modal-xs .modal-content {
+    font-size: 0.875rem;
+}
+
+/* Modal Position Variations */
+.modal-dialog-start {
+    margin-left: 0;
+    margin-right: auto;
+    max-width: 500px;
+}
+
+.modal-dialog-end {
+    margin-left: auto;
+    margin-right: 0;
+    max-width: 500px;
+}
+
+.modal-dialog-top {
+    margin-top: 1.75rem;
+    margin-bottom: auto;
+}
+
+.modal-dialog-bottom {
+    margin-top: auto;
+    margin-bottom: 1.75rem;
+}
+
+/* Position-specific animations */
+.modal.fade .modal-dialog-start {
+    transform: translateX(-100px);
+}
+
+.modal.fade .modal-dialog-end {
+    transform: translateX(100px);
+}
+
+.modal.fade .modal-dialog-top {
+    transform: translateY(-100px);
+}
+
+.modal.fade .modal-dialog-bottom {
+    transform: translateY(100px);
+}
+
+.modal.show .modal-dialog-start,
+.modal.show .modal-dialog-end,
+.modal.show .modal-dialog-top,
+.modal.show .modal-dialog-bottom {
+    transform: translateX(0) translateY(0);
+}
+
+/* Responsive positioning */
+@media (max-width: 576px) {
+    .modal-dialog-start,
+    .modal-dialog-end {
+        margin-left: 1rem;
+        margin-right: 1rem;
+        max-width: calc(100% - 2rem);
+    }
+}
+
+/* Enhanced animations for positioned modals */
+.modal.fade .modal-dialog-start,
+.modal.fade .modal-dialog-end,
+.modal.fade .modal-dialog-top,
+.modal.fade .modal-dialog-bottom {
+    transition: transform 0.3s ease-out, opacity 0.15s linear;
+    opacity: 0;
+}
+
+.modal.show .modal-dialog-start,
+.modal.show .modal-dialog-end,
+.modal.show .modal-dialog-top,
+.modal.show .modal-dialog-bottom {
+    opacity: 1;
+}
+
+/* Persistent modal styling */
+.modal[data-bs-backdrop="static"] .modal-content {
+    border: 2px solid var(--tblr-border-color);
+}
+
+.modal[data-bs-backdrop="static"] .modal-header {
+    background-color: var(--tblr-bg-surface-secondary);
+    border-bottom: 1px solid var(--tblr-border-color);
+}
+
+/* Shake animation for persistent modal when trying to close */
+@keyframes modal-shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.modal[data-bs-backdrop="static"] .modal-dialog.shake {
+    animation: modal-shake 0.5s ease-in-out;
+}
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
